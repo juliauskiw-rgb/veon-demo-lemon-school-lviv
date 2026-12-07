@@ -1,0 +1,66 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+const included = [
+  "Допомога зі складанням резюме",
+  "Цифровий диплом українською та англійською",
+  "Рекомендація випускників компаніям-партнерам",
+  "Робота рекрутингового відділу школи",
+];
+const partners = [
+  { name: "NIX Solutions", n: 10 },
+  { name: "Preis HRagency", n: 5 },
+  { name: "Ocean Digital", n: 4 },
+  { name: "#ADINDEX", n: 3 },
+];
+---
+<Section id="career" rec="R-U05" class="on-dark">
+  <div class="wrap grid">
+    <div class="intro">
+      <h2 class="h2" data-reveal>Чесно про роботу</h2>
+      <p class="lead">Що входить у підтримку з працевлаштування, а що — окрема платна послуга. Без дрібного шрифту.</p>
+      <FutureLink note="Відео з'явиться в повній версії сайту" class="text-link video">Засновник школи про працевлаштування, відео 2 хв</FutureLink>
+    </div>
+
+    <div class="body">
+      <div class="block">
+        <h3>Входить у навчання</h3>
+        <ul class="ticks">{included.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <div class="block">
+        <h3>За окрему плату</h3>
+        <ul class="ticks ticks--paid"><li>Індивідуальний кар'єрний менеджер, якщо потрібен особистий супровід</li></ul>
+      </div>
+      <div class="block">
+        <h3>Де вже працюють випускники</h3>
+        <ul class="partners">
+          {partners.map((p) => <li><span>{p.name}</span><span class="num partners__n">{p.n}</span></li>)}
+        </ul>
+        <p class="fineprint">Кількість працевлаштованих випускників у компаніях-партнерах — за даними школи.</p>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(#career) { padding-block: var(--section-y); }
+  .grid { display: grid; gap: var(--space-5); }
+  .grid > * { min-width: 0; }
+  .intro { display: grid; gap: var(--space-3); align-content: start; justify-items: start; }
+  .intro :global(.video) { min-height: 44px; }
+  .body { display: grid; gap: var(--space-5); }
+  h3 { font-size: var(--text-xl); font-weight: 600; margin-bottom: var(--space-2); }
+  .ticks { list-style: none; margin: 0; padding: 0; display: grid; }
+  .ticks li { position: relative; padding: var(--space-2) 0 var(--space-2) var(--space-4); border-top: 1px solid var(--color-dark-rule); font-size: var(--text-lg); line-height: 1.35; }
+  .ticks li::before { content: ""; position: absolute; left: 0; top: calc(var(--space-2) + 0.5em); width: 14px; height: 7px; border-left: 2px solid var(--color-lemon); border-bottom: 2px solid var(--color-lemon); transform: translateY(-50%) rotate(-45deg); }
+  .ticks--paid li::before { width: 12px; height: 2px; border: 0; background: var(--color-on-dark-muted); transform: none; top: calc(var(--space-2) + 0.65em); }
+  .partners { list-style: none; margin: 0 0 var(--space-2); padding: 0; display: grid; }
+  .partners li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); padding: var(--space-2) 0; border-top: 1px solid var(--color-dark-rule); font-size: var(--text-lg); }
+  .partners__n { font: 800 var(--text-2xl)/1 var(--font-display); color: var(--color-lemon); }
+  @media (min-width: 960px) {
+    .grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gutter); }
+    .intro { position: sticky; top: calc(var(--header-h) + var(--space-4)); padding-right: var(--space-5); }
+    .body { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--gutter); }
+    .block:first-child { grid-column: 1 / -1; }
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+// Segmented control "Частинами / Одразу −10%". All instances stay in sync (script in index.astro).
+// Hidden until scripting runs: without JS the monthly figures stay visible and the full price is printed next to them.
+interface Props { name: string; }
+const { name } = Astro.props;
+---
+<fieldset class="seg" data-pay-toggle hidden>
+  <legend class="visually-hidden">Спосіб оплати</legend>
+  <input type="radio" name={name} id={`${name}-m`} value="monthly" checked />
+  <label for={`${name}-m`}>Частинами</label>
+  <input type="radio" name={name} id={`${name}-o`} value="once" />
+  <label for={`${name}-o`}>Одразу −10%</label>
+</fieldset>
+
+<style>
+  .seg { display: inline-flex; margin: 0; padding: 4px; border: 1px solid var(--color-text); border-radius: var(--radius-pill); background: var(--color-bg); min-width: 0; }
+  .seg[hidden] { display: none; }
+  .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .seg label { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-2); border-radius: var(--radius-pill); font-size: var(--text-sm); font-weight: 600; cursor: pointer; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+  .seg label:hover { background: var(--color-surface); }
+  .seg input:checked + label { background: var(--color-text); color: var(--color-bg); }
+  .seg input:focus-visible + label { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+  @media (min-width: 640px) { .seg label { padding: 0 var(--space-3); font-size: var(--text-md); } }
+  @media (prefers-reduced-motion: reduce) { .seg label { transition: none; } }
+</style>

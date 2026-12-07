@@ -1,0 +1,58 @@
+/* Lemon School Львів — shared client styles. Values only through tokens.css. */
+body { font-size: var(--text-md); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.06; letter-spacing: -0.02em; margin: 0; }
+p { margin: 0; }
+.wrap { width: min(100% - 2 * var(--space), var(--container)); margin-inline: auto; }
+.section { padding-block: var(--section-y); }
+.on-lemon { background: var(--color-lemon); }
+.on-surface { background: var(--color-surface); }
+.on-dark { background: var(--color-dark); color: var(--color-on-dark); }
+.h2 { font-size: var(--text-3xl); max-width: 18ch; }
+.lead { font-size: var(--text-lg); line-height: 1.45; max-width: 46ch; }
+.muted { color: var(--color-muted); }
+.on-dark .muted { color: var(--color-on-dark-muted); }
+.num { font-variant-numeric: tabular-nums; }
+.fineprint { font-size: var(--text-sm); color: var(--color-muted); max-width: 60ch; }
+.on-dark .fineprint { color: var(--color-on-dark-muted); }
+
+/* Links in text */
+.text-link { color: var(--color-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-thickness var(--dur-micro) var(--ease-out); }
+.text-link:hover { text-decoration-thickness: 2px; }
+.text-link:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+.on-dark .text-link { color: var(--color-on-dark); }
+.on-dark .text-link:focus-visible, .on-dark :focus-visible { outline-color: var(--color-lemon); }
+
+/* Buttons: one filled primary per block */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); min-height: 52px; padding: 0 var(--space-4); border: 1px solid var(--color-text); border-radius: var(--radius-pill); background: var(--color-text); color: var(--color-on-dark); font: 600 var(--text-md)/1.1 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-ink-2); }
+.btn:active { transform: scale(.98); }
+.btn:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+.btn .arrow { transition: transform var(--dur-short) var(--ease-out); }
+.btn:hover .arrow { transform: translateX(4px); }
+.btn[aria-disabled="true"] { background: var(--color-surface); color: var(--color-muted); border-color: var(--color-rule); cursor: not-allowed; transform: none; }
+.on-dark .btn { background: var(--color-lemon); color: var(--color-text); border-color: var(--color-lemon); }
+.on-dark .btn:hover { background: var(--color-on-dark); border-color: var(--color-on-dark); }
+.btn--ghost { background: transparent; color: var(--color-text); }
+.btn--ghost:hover { background: var(--color-bg); }
+.arrow { width: 18px; height: 18px; flex: none; }
+@media (max-width: 639px) { .btn { min-height: 56px; } }
+
+/* FutureLink restyle: a quiet, finished-looking inactive item */
+.future-link { color: inherit; }
+.future-link:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }
+.future-link__note[aria-hidden="true"] { font-family: var(--font-body); font-size: var(--text-sm); border-radius: 8px; }
+.on-dark .future-link__note[aria-hidden="true"] { background: var(--color-on-dark); color: var(--color-text); }
+
+/* Section opening: heading + lead in an asymmetric pair */
+.opening { display: grid; gap: var(--space-3); margin-bottom: var(--space-5); }
+@media (min-width: 960px) {
+  .opening { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: var(--gutter); margin-bottom: var(--space-6); }
+}
+
+/* H2 reveal: opacity + 12px, headings only (concept, Рух) */
+.js .h2[data-reveal]:not(.is-visible) { transform: translateY(12px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn .arrow, .text-link { transition: none; }
+  .btn:hover .arrow, .btn:active { transform: none; }
+}

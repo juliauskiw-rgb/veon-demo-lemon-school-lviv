@@ -1,0 +1,39 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+---
+<Section id="school" rec="R-S01,R-U05">
+  <div class="wrap grid">
+    <h2 class="h2" data-reveal>Хто вчить</h2>
+    <div class="text">
+      <p class="statement">Школу у <span class="big num">2016</span> році заснували власники IT-компанії ArtLemon. Вчать понад <span class="big num">50</span> практиків, а програми курсів оновлюються кожні пів року.</p>
+      <p class="fineprint">Кількість викладачів і частота оновлення програм — за даними школи.</p>
+      <div class="local">
+        <h3>IT-курси онлайн для львів'ян</h3>
+        <p>З 2022 року Lemon School навчає лише дистанційно, тому окремої адреси у Львові немає: заняття проходять у Zoom, а записи доступні на платформі в будь-який час. До того школа вісім років працювала офлайн і мала чотири філії в різних містах України.</p>
+      </div>
+      <ul class="links">
+        <li><FutureLink note="Розділ у розробці" class="text-link">Викладачі</FutureLink></li>
+        <li><FutureLink note="Розділ у розробці" class="text-link">Відгуки студентів</FutureLink></li>
+        <li><FutureLink note="Розділ у розробці" class="text-link">Про школу</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(#school) { padding-block: var(--section-y); background: var(--color-bg); }
+  .grid { display: grid; gap: var(--space-4); }
+  .text { display: grid; gap: var(--space-3); max-width: 62ch; }
+  .statement { font: 600 var(--text-xl)/1.35 var(--font-display); letter-spacing: -0.01em; }
+  .big { display: inline-block; font-size: 1.9em; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+  .local { display: grid; gap: var(--space-1); padding-top: var(--space-3); border-top: 1px solid var(--color-rule); }
+  .local h3 { font-size: var(--text-lg); font-weight: 600; }
+  .local p { color: var(--color-muted); }
+  .links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+  .links :global(.future-link) { min-height: 44px; }
+  @media (min-width: 960px) {
+    .grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gutter); }
+    .statement { font-size: var(--text-2xl); }
+  }
+</style>

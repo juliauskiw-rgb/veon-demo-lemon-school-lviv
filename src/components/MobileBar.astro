@@ -1,0 +1,32 @@
+---
+import { contacts } from "../data/school";
+---
+<div class="mbar" data-rec="R-U07" data-mbar>
+  <a class="mbar__a mbar__a--main" href={contacts.telegram} rel="noopener">Telegram</a>
+  <a class="mbar__a" href={contacts.phoneHref}>Подзвонити</a>
+</div>
+
+<style>
+  .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); padding: var(--space-1) var(--space-1) calc(var(--space-1) + env(safe-area-inset-bottom)); background: var(--color-bg); border-top: 1px solid var(--color-surface); transition: transform var(--dur) var(--ease-out); }
+  :global(.js) .mbar:not(.is-shown) { transform: translateY(110%); }
+  .mbar__a { display: flex; align-items: center; justify-content: center; min-height: 56px; border: 1px solid var(--color-text); border-radius: var(--radius-pill); font-weight: 600; text-decoration: none; background: var(--color-bg); color: var(--color-text); }
+  .mbar__a--main { background: var(--color-text); color: var(--color-bg); }
+  .mbar__a:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+  .mbar__a:active { transform: scale(.98); }
+  @media (min-width: 960px) { .mbar { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .mbar { transition: none; } .mbar__a:active { transform: none; } }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-mbar]");
+  const hero = document.getElementById("hero");
+  const end = document.getElementById("contacts");
+  if (bar && hero && "IntersectionObserver" in window) {
+    let pastHero = false, atEnd = false;
+    const sync = () => { const on = pastHero && !atEnd; bar.classList.toggle("is-shown", on); bar.inert = !on; };
+    new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; sync(); }).observe(hero);
+    if (end) new IntersectionObserver(([e]) => { atEnd = e.isIntersecting; sync(); }, { threshold: 0.25 }).observe(end);
+  } else if (bar) {
+    bar.classList.add("is-shown");
+  }
+</script>

@@ -1,0 +1,100 @@
+---
+import Section from "./Section.astro";
+import Arrow from "./Arrow.astro";
+import { range, uah, contacts } from "../data/school";
+const days = [
+  { short: "Пн", full: "понеділок", slot: "evening" },
+  { short: "Вт", full: "вівторок", slot: "evening" },
+  { short: "Ср", full: "середа", slot: "evening" },
+  { short: "Чт", full: "четвер", slot: "evening" },
+  { short: "Пт", full: "пʼятниця", slot: "evening" },
+  { short: "Сб", full: "субота", slot: "day" },
+  { short: "Нд", full: "неділя", slot: "" },
+];
+const h1 = "IT-курси онлайн для Львова: з нуля, вечорами, у живій групі";
+---
+<Section id="hero" rec="R-U06,R-S04" class="hero on-lemon">
+  <div class="wrap grid">
+    <div class="main">
+      <h1>{h1}</h1>
+      <p class="sentence">Дизайн, маркетинг, розробка й управління: заняття наживо в Zoom двічі на тиждень, записи на платформі та безкоштовна IT-англійська.</p>
+      <div class="price" role="group" aria-label="Вартість навчання" data-rec="R-S03">
+        <p class="price__line"><span class="price__from">від</span> <span class="price__figure num">{uah(range.monthly[0])}</span> <span class="price__unit">грн/міс</span></p>
+        <p class="price__alt">або від {uah(range.once[0])} грн за весь курс одразу, зі знижкою 10%</p>
+      </div>
+      <div class="cta">
+        <a class="btn" href={contacts.telegram} rel="noopener">Підібрати курс у Telegram <Arrow /></a>
+        <p class="call">або подзвони: <a class="text-link" href={contacts.phoneHref}>{contacts.phone}</a></p>
+      </div>
+    </div>
+
+    <figure class="week" aria-labelledby="week-title">
+      <figcaption id="week-title" class="week__title">Твій тиждень</figcaption>
+      <p class="week__big"><span class="num">2</span> заняття</p>
+      <ol class="week__days" aria-label="Коли можуть бути заняття">
+        {days.map((d, i) => (
+          <li style={`--i:${i}`}>
+            <span class="week__day" aria-hidden="true">{d.short}</span>
+            <span class="week__track" aria-hidden="true">{d.slot && <span class:list={["week__slot", `week__slot--${d.slot}`]} />}</span>
+            <span class="visually-hidden">{d.full}: {d.slot === "evening" ? "можливе заняття ввечері" : d.slot === "day" ? "можливе заняття вдень" : "вихідний"}</span>
+          </li>
+        ))}
+      </ol>
+      <div class="week__axis" aria-hidden="true"><span>ранок</span><span>день</span><span>вечір</span></div>
+      <p class="week__note">Двічі на тиждень: у будні ввечері або в суботу вдень. Розклад своєї групи дізнаєшся на консультації.</p>
+    </figure>
+  </div>
+</Section>
+
+<style>
+  :global(#hero) { padding-block: var(--space-4) var(--space-6); }
+  .grid { display: grid; gap: var(--space-5); }
+  .main { display: grid; gap: var(--space-3); align-content: start; }
+  h1 { font-size: var(--text-h1); font-weight: 800; line-height: 1.04; max-width: 17ch; text-wrap: balance; }
+  .sentence { font-size: var(--text-lg); line-height: 1.45; max-width: 40ch; }
+  .price { display: grid; gap: var(--space-1); padding-top: var(--space-1); }
+  .price__line { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.4em; font-family: var(--font-display); }
+  .price__from, .price__unit { font-size: var(--text-xl); font-weight: 600; }
+  .price__figure { font-size: var(--text-figure); font-weight: 800; line-height: 0.95; letter-spacing: -0.035em; }
+  .price__alt { color: var(--color-muted); max-width: 36ch; }
+  .cta { display: grid; gap: var(--space-2); justify-items: start; padding-top: var(--space-1); }
+  .call { color: var(--color-muted); }
+  .call .text-link { color: var(--color-text); font-weight: 600; white-space: nowrap; }
+
+  .week { margin: 0; align-self: start; background: var(--color-bg); border-radius: var(--radius); padding: var(--space-3); display: grid; gap: var(--space-2); }
+  .week__title { font-size: var(--text-lg); font-weight: 700; letter-spacing: -0.01em; }
+  .week__big { font: 800 var(--text-2xl)/1 var(--font-display); letter-spacing: -0.02em; }
+  .week__days { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+  .week__days li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: center; gap: var(--space-1); }
+  .week__day { font-size: var(--text-sm); font-weight: 600; }
+  .week__days li:last-child .week__day { color: var(--color-muted); }
+  .week__track { position: relative; height: 22px; border-radius: 6px; background: var(--color-surface); overflow: hidden; }
+  .week__slot { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; background: var(--color-text); transform-origin: left center; animation: week-fill 700ms var(--ease-out) both; animation-delay: calc(200ms + var(--i) * 120ms); }
+  .week__slot--evening { left: 68%; right: 4%; }
+  .week__slot--day { left: 36%; right: 36%; background: var(--color-accent); }
+  .week__axis { display: grid; grid-template-columns: 2.25rem repeat(3, minmax(0, 1fr)); gap: var(--space-1); font-size: var(--text-sm); color: var(--color-muted); }
+  .week__axis span:first-child { grid-column: 2; }
+  .week__note { font-size: var(--text-sm); color: var(--color-muted); }
+
+  @keyframes week-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  @media (min-width: 640px) {
+    .cta { grid-auto-flow: column; align-items: center; justify-content: start; gap: var(--space-3); }
+  }
+  @media (min-width: 960px) {
+    :global(#hero) { padding-block: var(--space-5) var(--space-6); }
+    .grid { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--gutter); align-items: end; }
+    .week { padding: var(--space-4) var(--space-3); }
+  }
+  @media (max-width: 639px) {
+    .cta .btn { width: 100%; padding-inline: var(--space-2); }
+    .main { min-width: 0; }
+    .week__slot { animation-delay: 150ms; }
+  }
+  @media (max-width: 359px) {
+    .cta .btn { font-size: var(--text-sm); gap: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .week__slot { animation: none; }
+  }
+</style>

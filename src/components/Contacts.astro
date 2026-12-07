@@ -1,0 +1,65 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Arrow from "./Arrow.astro";
+import { contacts } from "../data/school";
+---
+<Section id="contacts" rec="R-S06,R-U04" class="on-lemon">
+  <div class="wrap grid">
+    <div class="main">
+      <h2 class="h2" data-reveal>Напиши — підберемо курс</h2>
+      <p class="lead">Консультація безкоштовна: менеджер допоможе обрати напрям і назве найближчий старт.</p>
+      <a class="btn" href={contacts.telegram} rel="noopener">Написати в Telegram <Arrow /></a>
+      <ul class="channels">
+        <li><span class="channels__k">Телефон</span><a class="channels__v" href={contacts.phoneHref}>{contacts.phone}</a></li>
+        <li><span class="channels__k">Пошта</span><a class="channels__v" href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
+        <li><span class="channels__k">Telegram-бот</span><a class="channels__v" href={contacts.telegram} rel="noopener">{contacts.telegramName}</a></li>
+      </ul>
+      <p class="where">Навчання онлайн, тому адреси у Львові немає.</p>
+    </div>
+
+    <div class="request" data-rec="R-U08">
+      <h3>Або залиш номер</h3>
+      <div class="field">
+        <label for="c-name">Ім'я</label>
+        <input id="c-name" name="name" type="text" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="c-phone">Телефон</label>
+        <input id="c-phone" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+380" aria-describedby="c-hint" />
+      </div>
+      <FutureLink note="Онлайн-заявка з'явиться в повній версії сайту" class="btn send">Замовити консультацію</FutureLink>
+      <p id="c-hint" class="fineprint">Онлайн-заявка з'явиться в повній версії сайту. Поки що найшвидше — <a class="text-link" href={contacts.telegram} rel="noopener">Telegram</a> або <a class="text-link" href={contacts.phoneHref}>дзвінок</a>.</p>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(#contacts) { padding-block: var(--section-y); }
+  .grid { display: grid; gap: var(--space-5); }
+  .grid > * { min-width: 0; }
+  .main { display: grid; gap: var(--space-3); justify-items: start; align-content: start; }
+  .channels { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; width: 100%; }
+  .channels li { display: grid; gap: 4px; padding: var(--space-2) 0; border-top: 1px solid var(--color-text); }
+  .channels__k { font-size: var(--text-sm); color: var(--color-muted); }
+  .channels__v { font: 700 var(--text-xl)/1.15 var(--font-display); letter-spacing: -0.015em; text-decoration: none; overflow-wrap: anywhere; justify-self: start; min-height: 32px; background-image: linear-gradient(currentColor, currentColor); background-size: 0 2px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size var(--dur-short) var(--ease-out); }
+  .channels__v:hover { background-size: 100% 2px; }
+  .channels__v:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+  .where { color: var(--color-muted); }
+  .request { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-4) var(--space-3); background: var(--color-bg); border-radius: var(--radius); }
+  .request h3 { font-size: var(--text-xl); font-weight: 600; }
+  .field { display: grid; gap: var(--space-1); }
+  .field label { font-weight: 600; }
+  .field input { min-height: 52px; padding: 0 var(--space-2); border: 1px solid var(--color-rule); border-radius: 12px; background: var(--color-surface); color: var(--color-text); font: inherit; }
+  .field input:hover { border-color: var(--color-text); }
+  .field input:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; border-color: var(--color-text); }
+  .field input::placeholder { color: var(--color-muted); }
+  .request :global(.send) { justify-self: stretch; }
+  .request :global(.send .future-link__note) { white-space: normal; width: max-content; max-width: 260px; text-align: center; }
+  @media (min-width: 960px) {
+    .grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gutter); }
+    .main { padding-right: var(--space-6); }
+    .request { padding: var(--space-5) var(--space-4); }
+  }
+  @media (prefers-reduced-motion: reduce) { .channels__v { transition: none; } }
+</style>

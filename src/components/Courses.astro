@@ -1,0 +1,140 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import PayToggle from "./PayToggle.astro";
+import Arrow from "./Arrow.astro";
+import { courses, directions, priced, uah } from "../data/school";
+const others = courses.filter((c) => !c.full);
+const count = (d: string) => courses.filter((c) => c.direction === d).length;
+const note = "Сторінка курсу в розробці";
+---
+<Section id="courses" rec="R-U03,R-S03" class="on-lemon">
+  <div class="wrap">
+    <div class="opening">
+      <h2 class="h2" data-reveal>Розклад курсів</h2>
+      <p class="lead">Шість курсів із цінами, решту вартостей назве менеджер. Найближчий старт уточнюй у менеджера: дати й вільні місця в повній версії сайту братимуться з одного розкладу.</p>
+    </div>
+
+    <div class="controls">
+      <div class="tabs" role="tablist" aria-label="Напрями" data-tabs hidden>
+        <button role="tab" type="button" aria-selected="true" aria-controls="course-list" data-filter="all">Всі <span class="count num">{courses.length}</span></button>
+        {directions.map((d) => (
+          <button role="tab" type="button" aria-selected="false" aria-controls="course-list" data-filter={d.id} tabindex="-1">{d.name} <span class="count num">{count(d.id)}</span></button>
+        ))}
+      </div>
+      <PayToggle name="pay-courses" />
+    </div>
+
+    <div id="course-list" class="list" role="tabpanel" aria-label="Курси" data-course-list>
+      <div class="heads" aria-hidden="true">
+        <span>Курс</span><span>Занять</span><span>Повна ціна</span><span class="heads__pay"><span class="pay-monthly">На місяць</span><span class="pay-once">Одразу, −10%</span></span><span>Старт</span>
+      </div>
+      <ul class="rows">
+        {priced.map((c) => (
+          <li data-dir={c.direction}>
+            <FutureLink note={note} class="row">
+              <span class="row__name"><span class="row__title">{c.name}</span><span class="row__focus">{c.focus}</span></span>
+              <span class="row__cell num"><span class="row__k">Занять </span>{c.lessons}</span>
+              <span class="row__cell num"><span class="row__k">Повна ціна </span>{uah(c.full!)} грн</span>
+              <span class="row__pay num">
+                <span class="pay-monthly">{uah(c.monthly!)} <small>грн/міс</small></span>
+                <span class="pay-once">{uah(c.once!)} <small>грн</small></span>
+              </span>
+              <span class="row__cell row__start"><span class="row__k">Старт </span>уточнюй у менеджера</span>
+              <Arrow class="row__arrow" />
+            </FutureLink>
+          </li>
+        ))}
+      </ul>
+
+      <div class="more">
+        <h3 class="more__title">Ще курси: вартість і старт — у менеджера</h3>
+        <ul class="more__list">
+          {others.map((c) => (
+            <li data-dir={c.direction}>
+              <FutureLink note={note} class="more__item">
+                <span>{c.name}</span>
+                {c.lessons && <span class="more__n num">{c.lessons} занять</span>}
+              </FutureLink>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <p class="after">
+      <FutureLink note="Тест з'явиться в повній версії сайту" class="text-link quiz">Не знаєш, що обрати? Тест на IT-професію</FutureLink>
+    </p>
+  </div>
+</Section>
+
+<style>
+  :global(#courses) { padding-block: var(--section-y); border-top: 1px solid var(--color-text); }
+  .controls { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: center; justify-content: space-between; margin-bottom: var(--space-4); }
+  .tabs { display: flex; gap: var(--space-1); overflow-x: auto; max-width: 100%; padding: 4px; margin: -4px; scrollbar-width: none; }
+  .tabs[hidden] { display: none; }
+  .tabs button { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; padding: 0 var(--space-2); border: 1px solid var(--color-text); border-radius: var(--radius-pill); background: transparent; color: var(--color-text); font: 600 var(--text-md)/1 var(--font-body); cursor: pointer; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+  .tabs button:hover { background: var(--color-bg); }
+  .tabs button[aria-selected="true"] { background: var(--color-text); color: var(--color-bg); }
+  .tabs button:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+  .count { font-size: var(--text-sm); font-weight: 500; opacity: .75; }
+
+  .list { border-top: 1px solid var(--color-text); }
+  .heads { display: none; }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li { border-bottom: 1px solid var(--color-text); }
+  .rows :global(.row) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1) var(--space-2); width: 100%; padding: var(--space-3) var(--space-1); border-radius: 0; transition: background-color var(--dur-short) var(--ease-out); }
+  .rows :global(.row:hover), .rows :global(.row:focus-visible) { background: var(--color-bg); }
+  .rows :global(.row:focus-visible) { outline-offset: -3px; }
+  .row__name { grid-column: 1; grid-row: 1; display: grid; gap: 4px; }
+  .row__title { font: 600 var(--text-xl)/1.1 var(--font-display); letter-spacing: -0.015em; }
+  .row__focus { color: var(--color-muted); font-size: var(--text-md); }
+  .row__cell { grid-column: 1 / -1; font-size: var(--text-md); }
+  .row__k { color: var(--color-muted); }
+  .row__pay { grid-column: 1 / -1; white-space: nowrap; font: 800 var(--text-2xl)/1 var(--font-display); letter-spacing: -0.02em; padding-top: var(--space-1); }
+  .row__pay small { font-size: var(--text-md); font-weight: 600; letter-spacing: 0; }
+  .row__start { grid-column: 1 / -1; color: var(--color-muted); }
+  .rows :global(.row__arrow) { grid-column: 2; grid-row: 1; align-self: center; width: 24px; height: 24px; transition: transform var(--dur-short) var(--ease-out); }
+  .rows :global(.row:hover .row__arrow), .rows :global(.row:focus-visible .row__arrow) { transform: translateX(4px); }
+  .rows :global(.row:active) { transform: scale(.995); }
+
+  .pay-once { display: none; }
+  :global(html[data-pay="once"]) .pay-once { display: inline; animation: pay-in var(--dur-short) var(--ease-out); }
+  :global(html[data-pay="once"]) .pay-monthly { display: none; }
+  :global(html[data-pay="monthly"]) .pay-monthly { animation: pay-in var(--dur-short) var(--ease-out); }
+  @keyframes pay-in { from { opacity: 0; } to { opacity: 1; } }
+
+  .more { padding-top: var(--space-5); }
+  .more__title { font: 600 var(--text-lg)/1.2 var(--font-display); letter-spacing: -0.01em; margin-bottom: var(--space-2); }
+  .more__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 var(--gutter); }
+  .more__list li { border-top: 1px solid var(--color-rule); }
+  .more__list :global(.more__item) { display: flex; justify-content: space-between; gap: var(--space-2); width: 100%; min-height: 52px; padding: var(--space-1) var(--space-1); font-weight: 500; transition: background-color var(--dur-short) var(--ease-out); }
+  .more__list :global(.more__item:hover) { background: var(--color-bg); }
+  .more__n { color: var(--color-muted); font-weight: 400; white-space: nowrap; }
+  .after { margin-top: var(--space-4); }
+  .after :global(.quiz) { min-height: 44px; }
+
+  [data-dir].is-hidden { display: none; }
+  [data-dir].is-entering { animation: row-in 240ms var(--ease-out); }
+  @keyframes row-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  @media (min-width: 640px) {
+    .more__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .heads { display: grid; grid-template-columns: minmax(0, 4.5fr) minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 2.2fr) minmax(0, 2fr) 24px; gap: var(--space-2); padding: var(--space-2) var(--space-1); font-size: var(--text-sm); color: var(--color-muted); border-bottom: 1px solid var(--color-text); }
+    .rows :global(.row) { grid-template-columns: minmax(0, 4.5fr) minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 2.2fr) minmax(0, 2fr) 24px; align-items: center; gap: var(--space-2); min-height: 104px; padding: var(--space-2) var(--space-1); }
+    .row__name { grid-column: auto; grid-row: auto; }
+    .row__cell { grid-column: auto; }
+    .row__pay { grid-column: auto; padding-top: 0; }
+    .row__start { grid-column: auto; font-size: var(--text-sm); }
+    .rows :global(.row__arrow) { grid-column: auto; grid-row: auto; }
+    .row__k { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .more__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-dir].is-entering, :global(html[data-pay]) .pay-once, :global(html[data-pay]) .pay-monthly { animation: none; }
+    .rows :global(.row), .rows :global(.row__arrow), .tabs button { transition: none; }
+    .rows :global(.row:hover .row__arrow), .rows :global(.row:active) { transform: none; }
+  }
+</style>

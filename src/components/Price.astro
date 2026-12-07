@@ -1,0 +1,67 @@
+---
+import Section from "./Section.astro";
+import PayToggle from "./PayToggle.astro";
+import Arrow from "./Arrow.astro";
+import { range, uah, contacts } from "../data/school";
+---
+<Section id="price" rec="R-U02,R-S03" class="on-surface">
+  <div class="wrap">
+    <div class="opening">
+      <h2 class="h2" data-reveal>Скільки коштує</h2>
+      <p class="lead">Ціни шести курсів зі сторінок курсів. Два способи оплати, умови повернення прописані в договорі.</p>
+    </div>
+
+    <div class="grid">
+      <div class="figure">
+        <PayToggle name="pay-price" />
+        <p class="figure__value num">
+          <span class="pay-monthly">{uah(range.monthly[0])}–{uah(range.monthly[1])}<span class="figure__unit"> грн/міс</span></span>
+          <span class="pay-once">{uah(range.once[0])}–{uah(range.once[1])}<span class="figure__unit"> грн</span></span>
+        </p>
+        <p class="figure__sub">
+          <span class="pay-monthly">Вартість курсу в розрахунку на місяць. Повна вартість — {uah(range.full[0])}–{uah(range.full[1])} грн, залежно від курсу.</span>
+          <span class="pay-once">За весь курс одразу, зі знижкою 10% від повної вартості {uah(range.full[0])}–{uah(range.full[1])} грн.</span>
+        </p>
+        <a class="btn" href={contacts.telegram} rel="noopener">Уточнити ціну курсу <Arrow /></a>
+      </div>
+
+      <dl class="terms">
+        <div><dt>Двома частинами</dt><dd>50% + 50% протягом перших двох занять.</dd></div>
+        <div><dt>Одразу</dt><dd>Уся сума зі знижкою 10%.</dd></div>
+        <div><dt>Якщо школа не виконала договір</dt><dd>Повернення 100% оплати.</dd></div>
+        <div><dt>Якщо передумав до старту</dt><dd>Повернення 50% оплати.</dd></div>
+      </dl>
+    </div>
+    <p class="fineprint note">Ціни — зі сторінок курсів станом на 7 грудня 2026 року. Актуальну ціну й чинність знижки підтвердить менеджер.</p>
+  </div>
+</Section>
+
+<style>
+  :global(#price) { padding-block: var(--section-y); }
+  .grid { display: grid; gap: var(--space-5); }
+  .grid > * { min-width: 0; }
+  .figure { display: grid; gap: var(--space-3); justify-items: start; align-content: start; }
+  .figure__value { font: 800 var(--text-figure)/0.95 var(--font-display); letter-spacing: -0.035em; overflow-wrap: anywhere; }
+  .figure__unit { font-size: var(--text-xl); font-weight: 600; letter-spacing: 0; }
+  .figure__sub { color: var(--color-muted); max-width: 44ch; }
+  .terms { margin: 0; display: grid; }
+  .terms div { display: grid; gap: 4px; padding: var(--space-2) 0; border-top: 1px solid var(--color-rule); }
+  .terms div:last-child { border-bottom: 1px solid var(--color-rule); }
+  .terms dt { font: 600 var(--text-lg)/1.25 var(--font-display); }
+  .terms dd { margin: 0; color: var(--color-muted); }
+  .note { margin-top: var(--space-4); }
+
+  .pay-once { display: none; }
+  :global(html[data-pay="once"]) .pay-once { display: inline; animation: price-in var(--dur-short) var(--ease-out); }
+  :global(html[data-pay="once"]) .pay-monthly { display: none; }
+  :global(html[data-pay="monthly"]) .pay-monthly { animation: price-in var(--dur-short) var(--ease-out); }
+  @keyframes price-in { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (min-width: 960px) {
+    .grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gutter); align-items: start; }
+    .terms div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html[data-pay]) .pay-once, :global(html[data-pay]) .pay-monthly { animation: none; }
+  }
+</style>

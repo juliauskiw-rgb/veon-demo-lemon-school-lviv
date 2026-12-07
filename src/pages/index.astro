@@ -1,0 +1,72 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Courses from "../components/Courses.astro";
+import Format from "../components/Format.astro";
+import Price from "../components/Price.astro";
+import Career from "../components/Career.astro";
+import School from "../components/School.astro";
+import Faq from "../components/Faq.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { priced, faq, contacts } from "../data/school";
+
+const title = "IT-курси онлайн для Львова від 2 317 грн/міс | Lemon School";
+const description = "Онлайн IT-курси для львів'ян: дизайн, маркетинг, розробка, QA, PM. Живі групи, 2 заняття на тиждень, від 13 900 грн або частинами. Безкоштовна IT-англійська.";
+
+// JSON-LD: no address in Lviv (online school), no links to the current site.
+const org = {
+  "@type": "EducationalOrganization",
+  "@id": "#org",
+  name: "Lemon School",
+  foundingDate: "2016",
+  areaServed: { "@type": "City", name: "Львів" },
+  telephone: "+380996066677",
+  email: contacts.email,
+  sameAs: [contacts.instagram, contacts.facebook, contacts.youtube],
+};
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    org,
+    {
+      "@type": "ItemList",
+      name: "IT-курси онлайн для Львова",
+      itemListElement: priced.map((c, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "Course",
+          name: c.name,
+          description: c.focus,
+          provider: { "@id": "#org" },
+          hasCourseInstance: { "@type": "CourseInstance", courseMode: "online" },
+          offers: { "@type": "Offer", price: c.full, priceCurrency: "UAH", category: "Paid" },
+        },
+      })),
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Courses />
+  <Format />
+  <Price />
+  <Career />
+  <School />
+  <Faq />
+  <Contacts />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>
+
+<script src="../scripts/catalog.ts"></script>
